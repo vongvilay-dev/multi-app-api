@@ -1,4 +1,4 @@
-const ALLOWED_APPS = new Set(["store", "learning", "dorm", "radio"]);
+const ALLOWED_APPS = new Set(["store", "learning", "dorm", "radio","tv"]);
 
 export default {
   async fetch(request, env) {
