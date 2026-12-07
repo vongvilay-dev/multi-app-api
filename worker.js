@@ -1,4 +1,4 @@
-const ALLOWED_APPS = new Set(["store", "learning", "dorm"]);
+const ALLOWED_APPS = new Set(["store", "learning", "dorm", "radio"]);
 
 export default {
   async fetch(request, env) {
@@ -39,20 +39,23 @@ export default {
         return jsonError("Unauthorized: Admin token required", 401, corsHeaders);
       }
 
-      // 2. ເພີ່ມຂໍ້ມູນໃໝ່: POST /api/items (body: { app, title, detail })
+      // 2. ເພີ່ມຂໍ້ມູນໃໝ່: POST /api/items?app=store (ຫຼື body.app)
       if (url.pathname === "/api/items" && request.method === "POST") {
         const body = await parseJsonBody(request);
         if (!body) {
           return jsonError("Invalid JSON body", 400, corsHeaders);
         }
 
-        const app = normalizeApp(body.app);
+        const queryApp = url.searchParams.get("app");
+        const app = normalizeApp(body.app ?? queryApp);
         if (!ALLOWED_APPS.has(app)) {
           return jsonError("Invalid or unsupported app", 400, corsHeaders);
         }
 
         const title = String(body.title ?? "").trim();
         const detail = String(body.detail ?? "").trim();
+        const genre = body.genre !== undefined ? String(body.genre).trim() : "";
+
         if (!title) {
           return jsonError("Title is required", 400, corsHeaders);
         }
@@ -63,6 +66,7 @@ export default {
           app,
           title,
           detail,
+          ...(genre ? { genre } : {}),
           createdAt: now,
           updatedAt: now,
         };
@@ -106,6 +110,8 @@ export default {
             body.title !== undefined ? String(body.title).trim() : current.title;
           const nextDetail =
             body.detail !== undefined ? String(body.detail).trim() : current.detail;
+          const nextGenre =
+            body.genre !== undefined ? String(body.genre).trim() : current.genre;
 
           if (!nextTitle) {
             return jsonError("Title cannot be empty", 400, corsHeaders);
@@ -115,6 +121,7 @@ export default {
             ...current,
             title: nextTitle,
             detail: nextDetail,
+            ...(nextGenre ? { genre: nextGenre } : {}),
             updatedAt: new Date().toISOString(),
           };
 
