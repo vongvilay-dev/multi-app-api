@@ -1,8 +1,7 @@
-
-name = "multi-app-central-api"
+name = "multi-app-api"
 main = "worker.js"
 compatibility_date = "2026-01-01"
 
 [[kv_namespaces]]
 binding = "APPS_KV"
-id = "YOUR_KV_NAMESPACE_ID"
+id = "fbf95a2b0f3d411e99d61f927da58afe2"
