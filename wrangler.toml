@@ -8,4 +8,4 @@ binding = "ASSETS"
 
 [[kv_namespaces]]
 binding = "APPS_KV"
-id = "YOUR_KV_NAMESPACE_ID"
+id = "fbf95a2b0f3d41e99d61f927da58afe2"
